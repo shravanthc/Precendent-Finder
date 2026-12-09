@@ -1,0 +1,7 @@
+starlette
+uvicorn
+pandas
+fastembed
+chromadb
+groq
+python-dotenv
