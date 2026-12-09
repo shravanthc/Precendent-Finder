@@ -51,6 +51,10 @@ async def precedent_reveal_video(request):
     return FileResponse(BASE_DIR / "UI" / "media" / "precedent-reveal.mp4", media_type="video/mp4")
 
 
+async def gavel_image(request):
+    return FileResponse(BASE_DIR / "UI" / "media" / "gavel.jpg", media_type="image/jpeg")
+
+
 async def health(request):
     return JSONResponse({"status": "ok"})
 
@@ -130,6 +134,7 @@ app = Starlette(
         Route("/justice-bg.jpg", justice_bg, methods=["GET"]),
         Route("/logo.png", logo_png, methods=["GET"]),
         Route("/media/precedent-reveal.mp4", precedent_reveal_video, methods=["GET"]),
+        Route("/media/gavel.jpg", gavel_image, methods=["GET"]),
         Route("/health", health, methods=["GET"]),
         Route("/api/search", api_search, methods=["POST"]),
     ]
