@@ -48,7 +48,7 @@ async def logo_png(request):
 
 
 async def precedent_reveal_video(request):
-    return FileResponse(BASE_DIR / "UI" / "media" / "precedent-reveal.mp4", media_type="video/mp4")
+    return FileResponse(BASE_DIR / "UI" / "media" / "precedent-reveal-watermark-removed.mp4", media_type="video/mp4")
 
 
 async def gavel_image(request):
