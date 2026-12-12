@@ -23,8 +23,6 @@
     #main-site.is-revealed{opacity:1;visibility:visible;transition:opacity 1.05s cubic-bezier(.2,.7,.2,1),visibility 0s}
     .transition-flash{position:fixed;inset:0;z-index:99999;background:#fff;opacity:0;pointer-events:none;visibility:hidden}
     .transition-flash.is-active{visibility:visible;animation:pfWhiteFlash 1.25s cubic-bezier(.22,.75,.25,1) forwards}
-    .watermark-gavel{position:absolute;right:12px;bottom:12px;z-index:4;width:clamp(76px,7.5vw,116px);height:auto;pointer-events:none;border-radius:6px;display:block;object-fit:cover}
-    body:has(#main-site.is-revealed) .watermark-gavel{display:none}
     @keyframes pfWhiteFlash{0%{opacity:0}22%{opacity:1}48%{opacity:1}100%{opacity:0}}
     @media(prefers-reduced-motion:reduce){#main-site{transition:none}.transition-flash.is-active{animation-duration:.2s}}
 
@@ -1379,7 +1377,6 @@
       <div class="story-stage">
         <div class="stage-backdrop" aria-hidden="true"></div>
         <video class="story-video" muted playsinline preload="auto" aria-label="The supplied courtroom film, scrubbed by scrolling"><source src="/media/precedent-reveal.mp4?v=2" type="video/mp4"></video>
-        <img class="watermark-gavel" src="/media/gavel.jpg" alt="" aria-hidden="true" />
         <div class="stage-shade" aria-hidden="true"></div><div class="film-grain" aria-hidden="true"></div>
         <div class="story-copy" aria-live="polite" aria-atomic="true">
           <div class="copy-kicker"><span class="kicker-line"></span><span class="copy-index">01</span><span class="copy-label">THE RECORD</span></div>
@@ -1509,6 +1506,7 @@
             <div>
                 <h3 class="footer-col-title">Quick Navigation</h3>
                 <ul class="footer-links">
+                    <li><a href="#story-teller" class="footer-nav-story">Story Teller</a></li>
                     <li><a href="#search" class="footer-nav-search">Case Search</a></li>
                     <li><button type="button" class="footer-nav-disclaimer">Research Disclaimer</button></li>
                     <li><button type="button" class="footer-nav-edit">Edit Query</button></li>
@@ -1719,6 +1717,14 @@
             queryField.value = "";
             updateCharCount();
             queryField.focus();
+        });
+
+        document.querySelectorAll('.footer-nav-story').forEach((el) => {
+            el.addEventListener("click", (e) => {
+                e.preventDefault();
+                window.scrollTo({ top: 0, behavior: "instant" });
+                window.location.reload();
+            });
         });
 
         document.querySelectorAll('.footer-nav-search').forEach((el) => {
